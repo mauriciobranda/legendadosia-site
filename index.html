@@ -71,7 +71,26 @@
 
   /* ponto de partida */
   .partida { background: var(--branco); }
-  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+  .galeria { display: grid; grid-template-columns: repeat(6, 1fr); gap: 22px; margin-top: 44px; }
+  .galeria figure { grid-column: span 2; }
+  .galeria figure:nth-child(n+4) { grid-column: span 3; }
+  .problemas { list-style: none; margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px 28px; }
+  .problemas li { position: relative; padding-left: 26px; color: var(--suave); font-size: .98rem; }
+  .problemas li::before { content: "×"; position: absolute; left: 0; top: -2px; font-weight: 800; font-size: 1.2rem; color: var(--terra); }
+  .problemas strong { color: var(--basalto); }
+
+  /* manifesto */
+  .manifesto { background: var(--basalto); color: var(--creme); }
+  .manifesto .rotulo { color: var(--dourado); }
+  .manifesto h2 { font-size: clamp(2.2rem, 6vw, 3.6rem); max-width: none; }
+  .manifesto h2 span { color: var(--dourado); }
+  .manifesto .texto { color: var(--claro); }
+  .pilares { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 40px; }
+  .pilares div { border-top: 4px solid var(--dourado); padding-top: 14px; }
+  .pilares h3 { font-size: 1.08rem; font-weight: 700; color: var(--branco); }
+  .pilares p { margin-top: 6px; font-size: .95rem; color: var(--claro); }
+  .provocacao { margin-top: 48px; font-size: clamp(1.25rem, 3vw, 1.7rem); font-weight: 700; line-height: 1.35; color: var(--branco); max-width: 32ch; border-left: 6px solid var(--terra); padding-left: 20px; }
+  .provocacao strong { color: var(--dourado); }
   .galeria figure { background: var(--creme); border-radius: 12px; overflow: hidden; border: 2px solid var(--creme-2); }
   .galeria figcaption { padding: 12px 16px 16px; font-size: .92rem; color: var(--suave); }
   .galeria figcaption strong { display: block; color: var(--basalto); font-size: 1rem; }
@@ -188,6 +207,7 @@
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
     .galeria { grid-template-columns: 1fr; }
+    .galeria figure, .galeria figure:nth-child(n+4) { grid-column: auto; }
   }
   @media (max-width: 640px) {
     .marca { flex-direction: column; align-items: flex-start; gap: 16px; }
@@ -225,7 +245,18 @@
   <div class="wrap">
     <div class="rotulo">O ponto de partida</div>
     <h2>Os dados estão disponíveis, mas quase nunca são fáceis de ler</h2>
-    <p class="texto">Boa parte da informação que afeta o nosso dia a dia já é pública. O problema está no formato em que ela chega: planilhas com dezenas de colunas, relatórios em PDF com centenas de páginas e painéis que exigem conhecimento técnico para serem interpretados.</p>
+    <p class="texto">Boa parte da informação que afeta o nosso dia a dia já é pública. Mas quem tenta usar de verdade encontra quase sempre os mesmos obstáculos:</p>
+    <ul class="problemas">
+      <li><strong>Cliques demais.</strong> Seis, sete telas e filtros obrigatórios até chegar no número que interessa.</li>
+      <li><strong>Sistemas legados.</strong> Telas dos anos 2000, sistemas internos antigos embutidos na web, que travam e só funcionam bem em navegador antigo.</li>
+      <li><strong>Paginação sem fim.</strong> Dez registros por página, quase duas mil páginas para percorrer.</li>
+      <li><strong>Consulta na digitação.</strong> Código de processo, data exata e CAPTCHA a cada busca, um registro por vez.</li>
+      <li><strong>Exportação travada.</strong> Botão desabilitado, limite de linhas ou só PDF, quando o que se precisa é uma planilha.</li>
+      <li><strong>Sem API.</strong> Nenhum acesso automatizado: é baixar na mão, mês a mês, órgão a órgão.</li>
+      <li><strong>Formatos fechados.</strong> PDF escaneado, tabela salva como imagem, arquivo que não abre.</li>
+      <li><strong>Sem explicação.</strong> Colunas com siglas e códigos, sem dicionário de dados.</li>
+      <li><strong>Desatualizado e instável.</strong> "Última atualização: 2019", sessão que expira, portal fora do ar.</li>
+    </ul>
     <div class="galeria">
       <figure>
         <img src="img/excel-feio.jpg" alt="Planilha extensa, cheia de colunas e erros de fórmula" width="1000" height="750" loading="lazy">
@@ -239,7 +270,29 @@
         <img src="img/painel-feio.jpg" alt="Painel de indicadores poluído, com gráficos de pizza e filtros" width="1000" height="750" loading="lazy">
         <figcaption><strong>Painéis e portais</strong>Muitos filtros, gráficos pouco claros e nenhuma explicação sobre o que está sendo mostrado.</figcaption>
       </figure>
+      <figure>
+        <img src="img/sistema-legado.jpg" alt="Sistema antigo de consulta pública com filtros obrigatórios, CAPTCHA e 1.847 páginas de resultados" width="1000" height="750" loading="lazy">
+        <figcaption><strong>Sistemas legados</strong>Filtros obrigatórios, CAPTCHA, dez registros por página e exportação desabilitada.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/exportacao-travada.jpg" alt="Portal de dados com avisos de limite de exportação, sessão expirada e download só em PDF" width="1000" height="750" loading="lazy">
+        <figcaption><strong>Exportação travada</strong>Limite de registros, sessão que expira, só PDF e nenhuma API para acesso automatizado.</figcaption>
+      </figure>
     </div>
+  </div>
+</section>
+
+<section class="bloco manifesto">
+  <div class="wrap">
+    <div class="rotulo">Por que o LegenDados.ia existe</div>
+    <h2>Menos achismo. <span>Mais dado.</span></h2>
+    <p class="texto">Muita gente nem sabe que essas informações são públicas. O LegenDados.ia existe para mostrar que esses dados estão aí, e que dá para tirar deles respostas claras sobre a cidade, o bolso e o dia a dia.</p>
+    <div class="pilares">
+      <div><h3>Mostrar que o dado existe</h3><p>Trazer à tona informações públicas que ficam escondidas em portais e relatórios.</p></div>
+      <div><h3>Tratar o dado de verdade</h3><p>Isso já está acontecendo: episódio a episódio, os dados são garimpados, conferidos e traduzidos.</p></div>
+      <div><h3>Deixar você por dentro</h3><p>Em um minuto e meio, o que levaria horas para encontrar e entender.</p></div>
+    </div>
+    <p class="provocacao">Precisamos de discussões mais fundamentadas em dados. <strong>Menos suposição, mais fato.</strong></p>
   </div>
 </section>
 
