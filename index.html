@@ -169,15 +169,30 @@
 
   /* temas */
   .temas-bloco { background: var(--creme-2); }
-  .assuntos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 40px; }
+  .placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 36px; }
+  .placar div { background: var(--basalto); color: var(--creme); border-radius: 12px; padding: 18px 20px; }
+  .placar b { display: block; font-size: 2.4rem; line-height: 1; font-weight: 800; color: var(--dourado); font-variant-numeric: lining-nums tabular-nums; }
+  .placar span { display: block; margin-top: 6px; font-size: .88rem; color: var(--claro); line-height: 1.35; }
+  .legenda { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; font-size: .86rem; font-weight: 600; }
+  .legenda li { display: flex; align-items: center; gap: 8px; }
+  .st { display: inline-block; width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .st.no-ar { background: var(--verde); }
+  .st.producao { background: var(--dourado); }
+  .st.lai { background: var(--terra); }
+  .st.pauta { background: transparent; border: 2px solid var(--suave); }
+  .assuntos { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 20px; }
   .assunto { background: var(--branco); border-radius: 12px; padding: 20px; border-top: 5px solid var(--basalto); }
   .assunto:nth-child(4n+2) { border-top-color: var(--dourado); }
   .assunto:nth-child(4n+3) { border-top-color: var(--terra); }
   .assunto:nth-child(4n+4) { border-top-color: var(--verde); }
   .assunto h3 { font-size: 1.05rem; font-weight: 700; }
-  .assunto p { margin-top: 4px; font-size: .92rem; color: var(--suave); }
-  .assunto.outros { grid-column: 1 / -1; background: transparent; border: 2px dashed var(--basalto); border-top-width: 5px; border-top-style: solid; }
-  .assunto em { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--claro); font-size: .9rem; font-style: italic; color: var(--basalto); }
+  .assunto > p { margin-top: 4px; font-size: .9rem; color: var(--suave); }
+  .assunto ul { list-style: none; margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--claro); display: grid; gap: 8px; }
+  .assunto li { display: flex; gap: 10px; align-items: baseline; font-size: .92rem; font-weight: 500; line-height: 1.4; }
+  .assunto li .st { transform: translateY(1px); }
+  .assunto.outros { background: var(--basalto); color: var(--creme); border-top-color: var(--dourado); }
+  .assunto.outros > p { color: var(--claro); max-width: 60ch; }
+  .assunto.outros .linkedin { color: var(--dourado); }
 
   /* quem */
   .cartao {
@@ -336,17 +351,75 @@
   <div class="wrap">
     <div class="rotulo">Sobre o que falamos</div>
     <h2>Assuntos que fazem parte da rotina</h2>
-    <p class="texto">Os episódios partem de perguntas do dia a dia e se organizam em torno de alguns grandes temas. Outros assuntos podem surgir ao longo do caminho.</p>
+    <p class="texto">Os episódios partem de perguntas do dia a dia. A primeira temporada começa por Caxias do Sul e já tem dados tratados em vários temas. Veja em que pé está cada um.</p>
+
+    <div class="placar">
+      <div><b>2</b><span>episódios no ar</span></div>
+      <div><b>4</b><span>em produção</span></div>
+      <div><b>2</b><span>pedidos via LAI aguardando resposta</span></div>
+      <div><b>8</b><span>temas no radar</span></div>
+    </div>
+
+    <ul class="legenda">
+      <li><i class="st no-ar"></i>No ar</li>
+      <li><i class="st producao"></i>Em produção</li>
+      <li><i class="st lai"></i>Pedido via LAI</li>
+      <li><i class="st pauta"></i>Na pauta</li>
+    </ul>
+
     <div class="assuntos">
-      <div class="assunto"><h3>Dinheiro público</h3><p>Orçamento, salários no setor público e contratos.</p><em>Para onde vai cada R$ 100 que a prefeitura gasta?</em></div>
-      <div class="assunto"><h3>Serviços da cidade</h3><p>Água, lixo, energia, cartórios e arborização.</p><em>Quanto tempo leva um pedido de poda de árvore?</em></div>
-      <div class="assunto"><h3>Bolso e trabalho</h3><p>Emprego, renda, preços, combustível e imóveis.</p><em>Quanto da cesta básica cabe no salário mínimo?</em></div>
-      <div class="assunto"><h3>Trânsito e mobilidade</h3><p>Frota, multas, transporte público e acidentes.</p><em>Em quais trechos das estradas acontecem mais acidentes?</em></div>
-      <div class="assunto"><h3>Saúde e educação</h3><p>Leitos, filas, medicamentos, creches e ensino superior.</p><em>Quantas crianças esperam por uma vaga em creche?</em></div>
-      <div class="assunto"><h3>Economia da região</h3><p>PIB, empresas, exportações e produção agrícola.</p><em>O que a região vende para o resto do mundo?</em></div>
-      <div class="assunto"><h3>Clima e meio ambiente</h3><p>Temperatura, chuvas, qualidade da água e energia solar.</p><em>O inverno está ficando menos frio?</em></div>
-      <div class="assunto"><h3>Cultura e esporte</h3><p>Eventos, festas tradicionais e clubes.</p><em>Quanto custa uma grande festa e quanto ela retorna?</em></div>
-      <div class="assunto outros"><h3>E outros</h3><p>Novos assuntos entram conforme as perguntas aparecem.</p><em>Tem uma sugestão? Manda no Instagram.</em></div>
+      <div class="assunto">
+        <h3>Dinheiro público</h3><p>Orçamento, salários no setor público e contratos.</p>
+        <ul>
+          <li><i class="st no-ar"></i>Quanto ganha um servidor da Prefeitura de Caxias</li>
+          <li><i class="st no-ar"></i>Cargos e salários da Câmara de Vereadores</li>
+          <li><i class="st producao"></i>Para onde vai cada R$ 100 que a prefeitura gasta</li>
+        </ul>
+      </div>
+      <div class="assunto">
+        <h3>Serviços da cidade</h3><p>Água, lixo, cartórios e arborização.</p>
+        <ul>
+          <li><i class="st producao"></i>Codeca em escala: o lixo da cidade</li>
+          <li><i class="st producao"></i>SAMAE: o caminho da água</li>
+          <li><i class="st producao"></i>Os cartórios de Caxias</li>
+          <li><i class="st lai"></i>A fila dos pedidos de poda e corte de árvores</li>
+        </ul>
+      </div>
+      <div class="assunto">
+        <h3>Trânsito e mobilidade</h3><p>Frota, multas, transporte público e acidentes.</p>
+        <ul>
+          <li><i class="st producao"></i>Multas da Prefeitura: o que dobrou e o que ficou igual</li>
+          <li><i class="st pauta"></i>Em quais trechos acontecem mais acidentes?</li>
+        </ul>
+      </div>
+      <div class="assunto">
+        <h3>Bolso e imóveis</h3><p>Emprego, renda, preços e o valor do metro quadrado.</p>
+        <ul>
+          <li><i class="st lai"></i>O mapa do metro quadrado: imóveis vendidos por bairro</li>
+          <li><i class="st pauta"></i>Quanto ganha quem trabalha na Serra?</li>
+        </ul>
+      </div>
+      <div class="assunto">
+        <h3>Saúde e educação</h3><p>Leitos, filas, medicamentos, creches e ensino.</p>
+        <ul><li><i class="st pauta"></i>Quantas crianças esperam por uma vaga em creche?</li></ul>
+      </div>
+      <div class="assunto">
+        <h3>Economia da região</h3><p>PIB, empresas, exportações e produção agrícola.</p>
+        <ul><li><i class="st pauta"></i>O que a Serra vende para o resto do mundo?</li></ul>
+      </div>
+      <div class="assunto">
+        <h3>Clima e meio ambiente</h3><p>Temperatura, chuvas, água e energia.</p>
+        <ul><li><i class="st pauta"></i>O inverno está ficando menos frio?</li></ul>
+      </div>
+      <div class="assunto">
+        <h3>Cultura e esporte</h3><p>Eventos, festas tradicionais e clubes.</p>
+        <ul><li><i class="st pauta"></i>Quanto custa uma grande festa e quanto ela retorna?</li></ul>
+      </div>
+      <div class="assunto outros">
+        <h3>Tem um dado que você queria entender?</h3>
+        <p>As próximas pautas também saem de sugestões. Se existe um número da sua cidade que ninguém explica, manda no Instagram.</p>
+        <a class="linkedin" href="https://www.instagram.com/legendados.ia/" target="_blank" rel="noopener">Sugerir um tema →</a>
+      </div>
     </div>
   </div>
 </section>
