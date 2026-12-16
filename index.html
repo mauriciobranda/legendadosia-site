@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LegenDados.ia · Os números falam. A gente legenda.</title>
+<meta name="description" content="O LegenDados.ia transforma dados públicos e do cotidiano em vídeos curtos, claros e baseados em fonte oficial.">
+<meta property="og:title" content="LegenDados.ia">
+<meta property="og:description" content="Os números falam. A gente legenda.">
+<meta property="og:image" content="img/hero-dados.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --basalto: #252A2E;
+    --creme: #F3E8D8;
+    --creme-2: #EADCC6;
+    --branco: #FFFDF8;
+    --dourado: #D99A32;
+    --terra: #B44A3C;
+    --vinho: #712B52;
+    --verde: #285B4D;
+    --suave: #5A554E;
+    --claro: #B9B3A9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--creme); color: var(--basalto);
+    font-family: "Poppins", Arial, sans-serif; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  img { max-width: 100%; height: auto; display: block; }
+  .hero-grid img, .galeria img { width: 100%; }
+  .hero-grid img { border-radius: 14px; border: 2px solid var(--basalto); box-shadow: 6px 6px 0 var(--basalto); }
+
+  /* logo */
+  .ld {
+    width: 52px; height: 52px; border-radius: 50%; background: var(--basalto); color: var(--creme);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 1.2rem; letter-spacing: -.03em; flex-shrink: 0;
+  }
+  .ld b { color: var(--dourado); }
+
+  /* topo */
+  .hero { padding: 48px 0 96px; }
+  .topo { display: flex; justify-content: flex-end; margin-bottom: 40px; }
+  .topo a { font-weight: 600; font-size: .9rem; color: var(--basalto); text-decoration: none; border-bottom: 2px solid var(--dourado); }
+  .hero-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 48px; align-items: center; }
+  .marca { display: flex; align-items: center; gap: 18px; }
+  .marca .ld { width: 96px; height: 96px; font-size: 2.2rem; box-shadow: 5px 5px 0 var(--dourado); }
+  .marca h1 { font-size: clamp(2.6rem, 6vw, 3.9rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+  .marca h1 span { color: var(--dourado); }
+  .tagline { margin-top: 22px; font-size: clamp(1.2rem, 2.6vw, 1.55rem); font-weight: 700; }
+  .tagline em { font-style: normal; color: var(--terra); }
+  .intro { margin-top: 18px; font-size: 1.08rem; color: var(--suave); max-width: 44ch; }
+  .botao {
+    display: inline-block; margin-top: 30px; background: var(--basalto); color: var(--creme);
+    text-decoration: none; padding: 14px 26px; border-radius: 10px; font-weight: 700;
+    box-shadow: 4px 4px 0 var(--dourado); transition: transform .15s, box-shadow .15s;
+  }
+  .botao:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--dourado); }
+
+  /* seções */
+  section.bloco { padding: 88px 0; }
+  .rotulo { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--terra); margin-bottom: 12px; }
+  h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.2; font-weight: 800; max-width: 24ch; letter-spacing: -.01em; }
+  .texto { margin-top: 18px; max-width: 64ch; color: var(--suave); font-size: 1.04rem; }
+
+  /* ponto de partida */
+  .partida { background: var(--branco); }
+  .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 44px; }
+  .galeria figure { background: var(--creme); border-radius: 12px; overflow: hidden; border: 2px solid var(--creme-2); }
+  .galeria figcaption { padding: 12px 16px 16px; font-size: .92rem; color: var(--suave); }
+  .galeria figcaption strong { display: block; color: var(--basalto); font-size: 1rem; }
+
+  /* fluxo */
+  .fluxo { position: relative; margin-top: 56px; max-width: 820px; margin-left: auto; margin-right: auto; }
+  .fluxo .trilha {
+    position: absolute; left: 50%; top: 14px; bottom: 40px; width: 4px; margin-left: -2px;
+    background: var(--creme-2); border-radius: 2px; overflow: hidden;
+  }
+  .fluxo .trilha i {
+    position: absolute; inset: 0; background: var(--basalto); transform-origin: top; transform: scaleY(0);
+    transition: transform 2.4s cubic-bezier(.5,0,.3,1);
+  }
+  .fluxo.ativo .trilha i { transform: scaleY(1); }
+  .inicio { display: flex; justify-content: center; position: relative; z-index: 1; }
+  .inicio span {
+    background: var(--terra); color: var(--branco); font-weight: 700; font-size: .85rem;
+    padding: 6px 16px; border-radius: 999px; letter-spacing: .04em;
+  }
+  .etapa {
+    position: relative; width: 50%; padding: 26px 44px 26px 0; text-align: right;
+    opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease;
+  }
+  .etapa.dir { margin-left: 50%; padding: 26px 0 26px 44px; text-align: left; }
+  .fluxo.ativo .etapa { opacity: 1; transform: none; }
+  .etapa .no {
+    position: absolute; top: 26px; right: -22px; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--branco); border: 3px solid var(--basalto); display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: .9rem; z-index: 1;
+  }
+  .etapa.dir .no { right: auto; left: -22px; }
+  .etapa .conector { position: absolute; top: 47px; right: 22px; width: 22px; height: 3px; background: var(--basalto); }
+  .etapa.dir .conector { right: auto; left: 22px; }
+  .etapa h3 { font-size: 1.12rem; font-weight: 700; }
+  .etapa p { margin-top: 4px; color: var(--suave); font-size: .96rem; }
+  .etapa.final .no { background: var(--dourado); border-color: var(--dourado); }
+  .fim { display: flex; justify-content: center; position: relative; z-index: 1; margin-top: 8px; opacity: 0; transition: opacity .6s ease; }
+  .fluxo.ativo .fim { opacity: 1; }
+  .fim .ld { width: 64px; height: 64px; font-size: 1.4rem; box-shadow: 4px 4px 0 var(--dourado); }
+  .fluxo.ativo .fim { transition-delay: 2.4s; }
+  @media (prefers-reduced-motion: reduce) {
+    .fluxo .trilha i { transform: scaleY(1); transition: none; }
+    .etapa, .fim { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* temas */
+  .temas-bloco { background: var(--creme-2); }
+  .assuntos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 40px; }
+  .assunto { background: var(--branco); border-radius: 12px; padding: 20px; border-top: 5px solid var(--basalto); }
+  .assunto:nth-child(4n+2) { border-top-color: var(--dourado); }
+  .assunto:nth-child(4n+3) { border-top-color: var(--terra); }
+  .assunto:nth-child(4n+4) { border-top-color: var(--verde); }
+  .assunto h3 { font-size: 1.05rem; font-weight: 700; }
+  .assunto p { margin-top: 4px; font-size: .92rem; color: var(--suave); }
+  .assunto.outros { grid-column: 1 / -1; background: transparent; border: 2px dashed var(--basalto); border-top-width: 5px; border-top-style: solid; }
+  .assunto em { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--claro); font-size: .9rem; font-style: italic; color: var(--basalto); }
+
+  /* quem */
+  .cartao {
+    margin-top: 32px; display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap;
+    background: var(--branco); border: 2px solid var(--basalto); border-radius: 14px;
+    padding: 26px; max-width: 720px; box-shadow: 5px 5px 0 var(--dourado);
+  }
+  .avatar {
+    width: 76px; height: 76px; border-radius: 50%; background: var(--basalto); color: var(--dourado);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; flex-shrink: 0; object-fit: cover;
+  }
+  .cartao .info { flex: 1; min-width: 220px; }
+  .cartao h3 { font-size: 1.25rem; font-weight: 800; }
+  .cartao .papel { font-size: .9rem; font-weight: 600; color: var(--terra); }
+  .cartao p { margin-top: 10px; color: var(--suave); font-size: .98rem; }
+  .linkedin { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--basalto); text-decoration: none; border-bottom: 2px solid var(--dourado); }
+
+  /* rodapé */
+  .cta { background: var(--basalto); color: var(--creme); padding: 88px 0 72px; text-align: center; }
+  .cta .ld { width: 76px; height: 76px; font-size: 1.7rem; background: var(--creme); color: var(--basalto); }
+  .cta h2 { color: var(--branco); margin: 22px auto 0; }
+  .cta p { margin-top: 10px; color: var(--claro); }
+  .cta .botao { background: var(--dourado); color: var(--basalto); box-shadow: 4px 4px 0 var(--creme); }
+  .cta small { display: block; margin-top: 56px; color: var(--claro); font-size: .82rem; }
+
+  @media (max-width: 860px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .galeria { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .marca { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .marca .ld { width: 72px; height: 72px; font-size: 1.6rem; }
+    .marca h1 { font-size: clamp(2.2rem, 11vw, 2.8rem); }
+    .fluxo .trilha { left: 22px; }
+    .inicio, .fim { justify-content: flex-start; }
+    .etapa, .etapa.dir { width: 100%; margin-left: 0; padding: 20px 0 20px 68px; text-align: left; }
+    .etapa .no, .etapa.dir .no { left: 0; right: auto; top: 20px; }
+    .etapa .conector, .etapa.dir .conector { left: 44px; right: auto; top: 41px; width: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="topo"><a href="https://www.instagram.com/legendados.ia/" target="_blank" rel="noopener">@legendados.ia</a></div>
+    <div class="hero-grid">
+      <div>
+        <div class="marca">
+          <div class="ld">LD<b>.</b></div>
+          <h1>LegenDados<span>.ia</span></h1>
+        </div>
+        <p class="tagline">Os números falam. <em>A gente legenda.</em></p>
+        <p class="intro">Todo dia somos bombardeados por números, gráficos e manchetes. O LegenDados.ia transforma esses dados em vídeos curtos, para que qualquer pessoa consiga entender o que eles realmente dizem.</p>
+        <a class="botao" href="https://www.instagram.com/legendados.ia/" target="_blank" rel="noopener">Assistir no Instagram</a>
+      </div>
+      <img src="img/hero-dados.jpg" alt="Colagem em papel recortado com um gráfico de barras e uma lupa" width="1000" height="750">
+    </div>
+  </div>
+</section>
+
+<section class="bloco partida">
+  <div class="wrap">
+    <div class="rotulo">O ponto de partida</div>
+    <h2>Os dados estão disponíveis, mas quase nunca são fáceis de ler</h2>
+    <p class="texto">Boa parte da informação que afeta o nosso dia a dia já é pública. O problema está no formato em que ela chega: planilhas com dezenas de colunas, relatórios em PDF com centenas de páginas e painéis que exigem conhecimento técnico para serem interpretados.</p>
+    <div class="galeria">
+      <figure>
+        <img src="img/excel-feio.jpg" alt="Planilha extensa, cheia de colunas e erros de fórmula" width="1000" height="750" loading="lazy">
+        <figcaption><strong>Planilhas</strong>Arquivos extensos, sem padrão e com colunas que só fazem sentido para quem os criou.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/pdf-feio.jpg" alt="Relatório em PDF com tabela densa e letras pequenas" width="1000" height="750" loading="lazy">
+        <figcaption><strong>Relatórios em PDF</strong>Documentos longos, em linguagem técnica, com a informação relevante espalhada entre as páginas.</figcaption>
+      </figure>
+      <figure>
+        <img src="img/painel-feio.jpg" alt="Painel de indicadores poluído, com gráficos de pizza e filtros" width="1000" height="750" loading="lazy">
+        <figcaption><strong>Painéis e portais</strong>Muitos filtros, gráficos pouco claros e nenhuma explicação sobre o que está sendo mostrado.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="wrap">
+    <div class="rotulo">Como funciona</div>
+    <h2>Do dado bruto ao vídeo</h2>
+    <p class="texto">Todos os episódios seguem o mesmo processo, da primeira pergunta até a publicação.</p>
+
+    <div class="fluxo" id="fluxo">
+      <div class="trilha"><i></i></div>
+      <div class="inicio"><span>Início</span></div>
+      <div class="etapa dir" style="transition-delay:0.20s"><div class="conector"></div><div class="no">1</div><h3>Uma pergunta</h3><p>Tudo começa com uma curiosidade do cotidiano: quanto custa, para onde vai, o que mudou.</p></div>
+      <div class="etapa" style="transition-delay:0.55s"><div class="conector"></div><div class="no">2</div><h3>Definição do tema</h3><p>Escolhemos o assunto e o recorte: qual cidade, qual período e qual pergunta vamos responder.</p></div>
+      <div class="etapa dir" style="transition-delay:0.90s"><div class="conector"></div><div class="no">3</div><h3>Busca dos dados</h3><p>Portais de transparência, planilhas, relatórios e, quando necessário, pedidos via Lei de Acesso à Informação.</p></div>
+      <div class="etapa" style="transition-delay:1.25s"><div class="conector"></div><div class="no">4</div><h3>Checagem e análise</h3><p>Cada número é conferido na fonte oficial e tratado com rigor, sem expor dados pessoais.</p></div>
+      <div class="etapa dir" style="transition-delay:1.60s"><div class="conector"></div><div class="no">5</div><h3>Roteiro</h3><p>Montamos a história e buscamos comparações que ajudem a dar dimensão ao número.</p></div>
+      <div class="etapa final" style="transition-delay:1.95s"><div class="conector"></div><div class="no">6</div><h3>Vídeo</h3><p>O resultado é um vídeo de cerca de um minuto e meio, publicado no Instagram.</p></div>
+      <div class="fim"><div class="ld">LD<b>.</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco temas-bloco">
+  <div class="wrap">
+    <div class="rotulo">Sobre o que falamos</div>
+    <h2>Assuntos que fazem parte da rotina</h2>
+    <p class="texto">Os episódios partem de perguntas do dia a dia e se organizam em torno de alguns grandes temas. Outros assuntos podem surgir ao longo do caminho.</p>
+    <div class="assuntos">
+      <div class="assunto"><h3>Dinheiro público</h3><p>Orçamento, salários no setor público e contratos.</p><em>Para onde vai cada R$ 100 que a prefeitura gasta?</em></div>
+      <div class="assunto"><h3>Serviços da cidade</h3><p>Água, lixo, energia, cartórios e arborização.</p><em>Quanto tempo leva um pedido de poda de árvore?</em></div>
+      <div class="assunto"><h3>Bolso e trabalho</h3><p>Emprego, renda, preços, combustível e imóveis.</p><em>Quanto da cesta básica cabe no salário mínimo?</em></div>
+      <div class="assunto"><h3>Trânsito e mobilidade</h3><p>Frota, multas, transporte público e acidentes.</p><em>Em quais trechos das estradas acontecem mais acidentes?</em></div>
+      <div class="assunto"><h3>Saúde e educação</h3><p>Leitos, filas, medicamentos, creches e ensino superior.</p><em>Quantas crianças esperam por uma vaga em creche?</em></div>
+      <div class="assunto"><h3>Economia da região</h3><p>PIB, empresas, exportações e produção agrícola.</p><em>O que a região vende para o resto do mundo?</em></div>
+      <div class="assunto"><h3>Clima e meio ambiente</h3><p>Temperatura, chuvas, qualidade da água e energia solar.</p><em>O inverno está ficando menos frio?</em></div>
+      <div class="assunto"><h3>Cultura e esporte</h3><p>Eventos, festas tradicionais e clubes.</p><em>Quanto custa uma grande festa e quanto ela retorna?</em></div>
+      <div class="assunto outros"><h3>E outros</h3><p>Novos assuntos entram conforme as perguntas aparecem.</p><em>Tem uma sugestão? Manda no Instagram.</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco">
+  <div class="wrap">
+    <div class="rotulo">Quem está por trás</div>
+    <h2>Sobre o autor</h2>
+    <div class="cartao">
+      <!-- FOTO: suba foto.jpg na pasta img e troque a linha abaixo por <img class="avatar" src="img/foto.jpg" alt="Maurício Brandalise"> -->
+      <div class="avatar">MB</div>
+      <div class="info">
+        <h3>Maurício Brandalise</h3>
+        <div class="papel">Criador do LegenDados.ia</div>
+        <p>Atua há mais de 18 anos com tecnologia, com foco em dados, automação e inteligência artificial em empresas. O LegenDados.ia é um projeto pessoal, criado para aplicar essa experiência na explicação de dados públicos e do cotidiano em uma linguagem acessível.</p>
+        <a class="linkedin" href="https://www.linkedin.com/in/mauriciobrandalise/" target="_blank" rel="noopener">LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <div class="ld">LD<b>.</b></div>
+    <h2>Acompanhe os episódios</h2>
+    <p>Novos vídeos são publicados no Instagram.</p>
+    <a class="botao" href="https://www.instagram.com/legendados.ia/" target="_blank" rel="noopener">Seguir @legendados.ia</a>
+    <small>LegenDados.ia · Os números falam. A gente legenda.</small>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var fluxo = document.getElementById('fluxo');
+    if (!('IntersectionObserver' in window)) { fluxo.classList.add('ativo'); return; }
+    var obs = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) { fluxo.classList.add('ativo'); obs.disconnect(); }
+      });
+    }, { threshold: 0.2 });
+    obs.observe(fluxo);
+  })();
+</script>
+</body>
+</html>
