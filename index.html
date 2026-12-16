@@ -118,6 +118,12 @@
     .etapa, .fim { opacity: 1; transform: none; transition: none; }
   }
 
+  .fontes { margin-top: 64px; background: var(--branco); border: 2px solid var(--basalto); border-radius: 14px; padding: 26px; box-shadow: 5px 5px 0 var(--dourado); }
+  .fontes h3 { font-size: 1.12rem; font-weight: 700; }
+  .fontes ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .fontes li { background: var(--creme); border: 1px solid var(--creme-2); border-left: 4px solid var(--verde); border-radius: 8px; padding: 6px 12px; font-size: .9rem; font-weight: 600; }
+  .fontes p { margin-top: 16px; font-size: .92rem; color: var(--suave); }
+
   /* temas */
   .temas-bloco { background: var(--creme-2); }
   .assuntos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 40px; }
@@ -144,6 +150,7 @@
   .cartao h3 { font-size: 1.25rem; font-weight: 800; }
   .cartao .papel { font-size: .9rem; font-weight: 600; color: var(--terra); }
   .cartao p { margin-top: 10px; color: var(--suave); font-size: .98rem; }
+  .contatos { display: flex; flex-wrap: wrap; gap: 6px 22px; }
   .linkedin { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--basalto); text-decoration: none; border-bottom: 2px solid var(--dourado); }
 
   /* rodapé */
@@ -223,11 +230,26 @@
       <div class="inicio"><span>Início</span></div>
       <div class="etapa dir" style="transition-delay:0.20s"><div class="conector"></div><div class="no">1</div><h3>Uma pergunta</h3><p>Tudo começa com uma curiosidade do cotidiano: quanto custa, para onde vai, o que mudou.</p></div>
       <div class="etapa" style="transition-delay:0.55s"><div class="conector"></div><div class="no">2</div><h3>Definição do tema</h3><p>Escolhemos o assunto e o recorte: qual cidade, qual período e qual pergunta vamos responder.</p></div>
-      <div class="etapa dir" style="transition-delay:0.90s"><div class="conector"></div><div class="no">3</div><h3>Busca dos dados</h3><p>Portais de transparência, planilhas, relatórios e, quando necessário, pedidos via Lei de Acesso à Informação.</p></div>
-      <div class="etapa" style="transition-delay:1.25s"><div class="conector"></div><div class="no">4</div><h3>Checagem e análise</h3><p>Cada número é conferido na fonte oficial e tratado com rigor, sem expor dados pessoais.</p></div>
+      <div class="etapa dir" style="transition-delay:0.90s"><div class="conector"></div><div class="no">3</div><h3>Busca dos dados</h3><p>Só fontes oficiais: portais da transparência, contas públicas, relatórios e bases de dados abertos de órgãos públicos.</p></div>
+      <div class="etapa" style="transition-delay:1.25s"><div class="conector"></div><div class="no">4</div><h3>Checagem e análise</h3><p>Cada número é conferido na fonte oficial antes de entrar no vídeo. Quando a informação pública está incompleta ou desatualizada, fazemos pedidos formais pela Lei de Acesso à Informação (Lei nº 12.527/2011) para chegar ao dado mais preciso possível. Tudo é tratado com rigor e sem expor dados pessoais.</p></div>
       <div class="etapa dir" style="transition-delay:1.60s"><div class="conector"></div><div class="no">5</div><h3>Roteiro</h3><p>Montamos a história e buscamos comparações que ajudem a dar dimensão ao número.</p></div>
       <div class="etapa final" style="transition-delay:1.95s"><div class="conector"></div><div class="no">6</div><h3>Vídeo</h3><p>O resultado é um vídeo de cerca de um minuto e meio, publicado no Instagram.</p></div>
       <div class="fim"><div class="ld">LD<b>.</b></div></div>
+    </div>
+
+    <div class="fontes">
+      <h3>De onde vêm os dados</h3>
+      <ul>
+        <li>Portais da Transparência</li>
+        <li>Contas Públicas</li>
+        <li>Relatórios oficiais e de gestão</li>
+        <li>Diários Oficiais</li>
+        <li>Portais de dados abertos</li>
+        <li>Institutos oficiais de estatística, como o IBGE</li>
+        <li>Painéis de órgãos de controle, como TCE e CNJ</li>
+        <li>Pedidos via Lei de Acesso à Informação</li>
+      </ul>
+      <p>Cada vídeo informa a fonte e o período dos dados usados.</p>
     </div>
   </div>
 </section>
@@ -261,7 +283,10 @@
         <h3>Maurício Brandalise</h3>
         <div class="papel">Criador do LegenDados.ia</div>
         <p>Atua há mais de 18 anos com tecnologia, com foco em dados, automação e inteligência artificial em empresas. O LegenDados.ia é um projeto pessoal, criado para aplicar essa experiência na explicação de dados públicos e do cotidiano em uma linguagem acessível.</p>
-        <a class="linkedin" href="https://www.linkedin.com/in/mauriciobrandalise/" target="_blank" rel="noopener">LinkedIn →</a>
+        <div class="contatos">
+          <a class="linkedin" href="https://www.linkedin.com/in/mauriciobrandalise/" target="_blank" rel="noopener">LinkedIn →</a>
+          <a class="linkedin" href="mailto:mauricio.20@gmail.com">mauricio.20@gmail.com</a>
+        </div>
       </div>
     </div>
   </div>
