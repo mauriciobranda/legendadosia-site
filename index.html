@@ -108,6 +108,28 @@
   .etapa.dir .conector { right: auto; left: 22px; }
   .etapa h3 { font-size: 1.12rem; font-weight: 700; }
   .etapa p { margin-top: 4px; color: var(--suave); font-size: .96rem; }
+  .etapa p strong { color: var(--basalto); font-weight: 700; }
+
+  /* animação contínua: dado percorrendo o fluxo */
+  .fluxo.ativo .trilha i {
+    background: repeating-linear-gradient(to bottom, var(--basalto) 0 14px, #4A5157 14px 22px);
+    background-size: 100% 22px; animation: correr .9s linear infinite;
+  }
+  @keyframes correr { to { background-position: 0 22px; } }
+  .trilha .rastro { position: absolute; left: 0; right: 0; top: 0; height: 0; background: var(--dourado); }
+  .pacote {
+    position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--dourado); box-shadow: 0 0 0 5px rgba(217,154,50,.25), 0 0 18px 4px rgba(217,154,50,.55);
+    opacity: 0; transition: opacity .4s; pointer-events: none;
+  }
+  .fluxo.rodando .pacote { opacity: 1; }
+  .etapa .no { transition: background .35s, border-color .35s, color .35s, transform .35s, box-shadow .35s; }
+  .etapa.passou .no { background: var(--basalto); color: var(--dourado); }
+  .etapa.aceso .no { background: var(--dourado); border-color: var(--dourado); color: var(--basalto); transform: scale(1.22); box-shadow: 0 0 0 8px rgba(217,154,50,.22); }
+  .etapa h3 { transition: color .35s; }
+  .etapa.aceso h3 { color: var(--terra); }
+  .fim .ld { transition: transform .35s, box-shadow .35s; }
+  .fim .ld.chegou { transform: scale(1.15) rotate(-4deg); box-shadow: 6px 6px 0 var(--dourado), 0 0 0 10px rgba(217,154,50,.2); }
   .etapa.final .no { background: var(--dourado); border-color: var(--dourado); }
   .fim { display: flex; justify-content: center; position: relative; z-index: 1; margin-top: 8px; opacity: 0; transition: opacity .6s ease; }
   .fluxo.ativo .fim { opacity: 1; }
@@ -116,6 +138,8 @@
   @media (prefers-reduced-motion: reduce) {
     .fluxo .trilha i { transform: scaleY(1); transition: none; }
     .etapa, .fim { opacity: 1; transform: none; transition: none; }
+    .fluxo.ativo .trilha i { animation: none; }
+    .pacote { display: none; }
   }
 
   .fontes { margin-top: 64px; background: var(--branco); border: 2px solid var(--basalto); border-radius: 14px; padding: 26px; box-shadow: 5px 5px 0 var(--dourado); }
@@ -226,14 +250,15 @@
     <p class="texto">Todos os episódios seguem o mesmo processo, da primeira pergunta até a publicação.</p>
 
     <div class="fluxo" id="fluxo">
-      <div class="trilha"><i></i></div>
+      <div class="trilha"><i></i><span class="rastro"></span></div>
+      <span class="pacote" aria-hidden="true"></span>
       <div class="inicio"><span>Início</span></div>
-      <div class="etapa dir" style="transition-delay:0.20s"><div class="conector"></div><div class="no">1</div><h3>Uma pergunta</h3><p>Tudo começa com uma curiosidade do cotidiano: quanto custa, para onde vai, o que mudou.</p></div>
-      <div class="etapa" style="transition-delay:0.55s"><div class="conector"></div><div class="no">2</div><h3>Definição do tema</h3><p>Escolhemos o assunto e o recorte: qual cidade, qual período e qual pergunta vamos responder.</p></div>
-      <div class="etapa dir" style="transition-delay:0.90s"><div class="conector"></div><div class="no">3</div><h3>Busca dos dados</h3><p>Só fontes oficiais: portais da transparência, contas públicas, relatórios e bases de dados abertos de órgãos públicos.</p></div>
-      <div class="etapa" style="transition-delay:1.25s"><div class="conector"></div><div class="no">4</div><h3>Checagem e análise</h3><p>Cada número é conferido na fonte oficial antes de entrar no vídeo. Quando a informação pública está incompleta ou desatualizada, fazemos pedidos formais pela Lei de Acesso à Informação (Lei nº 12.527/2011) para chegar ao dado mais preciso possível. Tudo é tratado com rigor e sem expor dados pessoais.</p></div>
-      <div class="etapa dir" style="transition-delay:1.60s"><div class="conector"></div><div class="no">5</div><h3>Roteiro</h3><p>Montamos a história e buscamos comparações que ajudem a dar dimensão ao número.</p></div>
-      <div class="etapa final" style="transition-delay:1.95s"><div class="conector"></div><div class="no">6</div><h3>Vídeo</h3><p>O resultado é um vídeo de cerca de um minuto e meio, publicado no Instagram.</p></div>
+      <div class="etapa dir" style="transition-delay:0.20s"><div class="conector"></div><div class="no">1</div><h3>Uma pergunta</h3><p>Tudo começa com uma <strong>curiosidade do cotidiano</strong>: quanto custa, para onde vai, o que mudou.</p></div>
+      <div class="etapa" style="transition-delay:0.55s"><div class="conector"></div><div class="no">2</div><h3>Definição do tema</h3><p>Escolhemos o assunto e o <strong>recorte</strong>: qual cidade, qual período e qual pergunta vamos responder.</p></div>
+      <div class="etapa dir" style="transition-delay:0.90s"><div class="conector"></div><div class="no">3</div><h3>Busca dos dados</h3><p>Só <strong>fontes oficiais</strong>: portais da transparência, contas públicas, relatórios e bases de dados abertos de órgãos públicos.</p></div>
+      <div class="etapa" style="transition-delay:1.25s"><div class="conector"></div><div class="no">4</div><h3>Checagem e análise</h3><p>Cada número é <strong>conferido na fonte oficial</strong> antes de entrar no vídeo. Quando a informação pública está incompleta ou desatualizada, fazemos pedidos formais pela <strong>Lei de Acesso à Informação (Lei nº 12.527/2011)</strong> para chegar ao dado mais preciso possível. Tudo é tratado com rigor e <strong>sem expor dados pessoais</strong>.</p></div>
+      <div class="etapa dir" style="transition-delay:1.60s"><div class="conector"></div><div class="no">5</div><h3>Roteiro</h3><p>Montamos a história e buscamos <strong>comparações</strong> que ajudem a dar dimensão ao número.</p></div>
+      <div class="etapa final" style="transition-delay:1.95s"><div class="conector"></div><div class="no">6</div><h3>Vídeo</h3><p>O resultado é um <strong>vídeo de cerca de um minuto e meio</strong>, publicado no Instagram.</p></div>
       <div class="fim"><div class="ld">LD<b>.</b></div></div>
     </div>
 
@@ -308,10 +333,42 @@
     if (!('IntersectionObserver' in window)) { fluxo.classList.add('ativo'); return; }
     var obs = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
-        if (e.isIntersecting) { fluxo.classList.add('ativo'); obs.disconnect(); }
+        if (e.isIntersecting) { fluxo.classList.add('ativo'); obs.disconnect(); setTimeout(iniciar, 2400); }
       });
     }, { threshold: 0.2 });
     obs.observe(fluxo);
+
+    // um "dado" dourado percorre o fluxo sem parar, acendendo cada etapa
+    function iniciar() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var trilha = fluxo.querySelector('.trilha'), rastro = trilha.querySelector('.rastro');
+      var pacote = fluxo.querySelector('.pacote'), logo = fluxo.querySelector('.fim .ld');
+      var etapas = [].slice.call(fluxo.querySelectorAll('.etapa'));
+      var PERCURSO = 7000, PAUSA = 1200, inicio = null, visivel = true, m = null;
+      function medir() {
+        var f = fluxo.getBoundingClientRect(), t = trilha.getBoundingClientRect();
+        m = { topo: t.top - f.top, altura: t.height, x: t.left - f.left + t.width / 2,
+              marcas: etapas.map(function (e) { var n = e.querySelector('.no').getBoundingClientRect(); return n.top + n.height / 2 - t.top; }) };
+      }
+      new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }).observe(fluxo);
+      window.addEventListener('resize', medir);
+      fluxo.classList.add('rodando');
+      function quadro(agora) {
+        requestAnimationFrame(quadro);
+        if (!visivel) { inicio = null; return; }
+        if (inicio === null || agora - inicio > PERCURSO + PAUSA) { inicio = agora; medir(); }
+        var dec = agora - inicio, k = Math.min(dec / PERCURSO, 1), y = k * m.altura;
+        pacote.style.transform = 'translate(' + (m.x - 8) + 'px,' + (m.topo + y - 8) + 'px)';
+        rastro.style.height = y + 'px';
+        etapas.forEach(function (e, i) {
+          var d = y - m.marcas[i];
+          e.classList.toggle('passou', d >= 0);
+          e.classList.toggle('aceso', d >= 0 && d < 140);
+        });
+        logo.classList.toggle('chegou', k >= 1);
+      }
+      requestAnimationFrame(quadro);
+    }
   })();
 </script>
 </body>
