@@ -178,25 +178,11 @@
   .assunto p { margin-top: 4px; font-size: .92rem; color: var(--suave); }
   .assunto.outros { grid-column: 1 / -1; background: var(--basalto); color: var(--creme); border-top-color: var(--dourado); }
   .assunto.outros p { color: var(--claro); max-width: 60ch; }
-  .assunto.outros .linkedin { color: var(--dourado); }
+  .assunto.outros .link { color: var(--dourado); }
   .assunto em { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--claro); font-size: .9rem; font-style: italic; color: var(--basalto); }
 
-  /* quem */
-  .cartao {
-    margin-top: 32px; display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap;
-    background: var(--branco); border: 2px solid var(--basalto); border-radius: 14px;
-    padding: 26px; max-width: 720px; box-shadow: 5px 5px 0 var(--dourado);
-  }
-  .avatar {
-    width: 120px; height: 120px; border-radius: 12px; background: var(--basalto);
-    flex-shrink: 0; object-fit: cover; border: 2px solid var(--basalto);
-  }
-  .cartao .info { flex: 1; min-width: 220px; }
-  .cartao h3 { font-size: 1.25rem; font-weight: 800; }
-  .cartao .papel { font-size: .9rem; font-weight: 600; color: var(--terra); }
-  .cartao p { margin-top: 10px; color: var(--suave); font-size: .98rem; }
-  .contatos { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-  .linkedin { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--basalto); text-decoration: none; border-bottom: 2px solid var(--dourado); }
+  /* links */
+  .link { display: inline-block; margin-top: 14px; font-weight: 700; color: var(--basalto); text-decoration: none; border-bottom: 2px solid var(--dourado); }
 
   /* rodapé */
   .cta { background: var(--basalto); color: var(--creme); padding: 88px 0 72px; text-align: center; }
@@ -351,7 +337,7 @@
       <div class="assunto outros">
         <h3>Tem um dado que você queria entender?</h3>
         <p>As próximas pautas também saem de sugestões. Se existe um número da sua cidade que ninguém explica, manda no Instagram.</p>
-        <a class="linkedin" href="https://www.instagram.com/legendados.ia/" target="_blank" rel="noopener">Sugerir um tema →</a>
+        <a class="link" href="https://www.instagram.com/legendados.ia/" target="_blank" rel="noopener">Sugerir um tema →</a>
       </div>
     </div>
   </div>
@@ -359,20 +345,10 @@
 
 <section class="bloco">
   <div class="wrap">
-    <div class="rotulo">Quem está por trás</div>
-    <h2>Sobre o autor</h2>
-    <div class="cartao">
-      <img class="avatar" src="img/foto.jpg" alt="Maurício Brandalise falando ao microfone, em colagem de papel recortado" width="120" height="120" loading="lazy">
-      <div class="info">
-        <h3>Maurício Brandalise</h3>
-        <div class="papel">Criador do LegenDados.ia</div>
-        <p>Atua há mais de 18 anos com tecnologia, com foco em dados, automação e inteligência artificial em empresas. O LegenDados.ia é um projeto pessoal, criado para aplicar essa experiência na explicação de dados públicos e do cotidiano em uma linguagem acessível.</p>
-        <div class="contatos">
-          <a class="linkedin" href="https://www.linkedin.com/in/mauriciobrandalise/" target="_blank" rel="noopener">LinkedIn →</a>
-          <a class="linkedin" href="mailto:legendadosia@gmail.com">legendadosia@gmail.com</a>
-        </div>
-      </div>
-    </div>
+    <div class="rotulo">Contato</div>
+    <h2>Fale com o LegenDados.ia</h2>
+    <p class="texto">Para mais informações, contato, sugestões ou correções, envie um email para:</p>
+    <a class="link" href="mailto:legendadosia@gmail.com">legendadosia@gmail.com</a>
   </div>
 </section>
 
